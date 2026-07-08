@@ -45,8 +45,6 @@ import com.google.common.collect.Lists;
 import java.util.Collections;
 import java.util.List;
 import org.jetbrains.annotations.ApiStatus;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public abstract class BaseAnvilBlock extends AnvilBlock implements AddMineablePickaxe, CustomBlockItemProvider, BlockModelProvider {
     public static final IntegerProperty DESTRUCTION = BlockProperties.DESTRUCTION;
@@ -101,7 +99,6 @@ public abstract class BaseAnvilBlock extends AnvilBlock implements AddMineablePi
 //    }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void provideBlockModels(Object modelGenerator) {
         WoverBlockModelGenerators generator = (WoverBlockModelGenerators) modelGenerator;
         final Identifier id = TextureMapping.getBlockTexture(this).sprite();

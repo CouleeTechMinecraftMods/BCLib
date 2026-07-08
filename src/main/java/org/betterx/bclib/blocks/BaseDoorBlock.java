@@ -28,8 +28,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 
 import java.util.Collections;
 import java.util.List;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public abstract class BaseDoorBlock extends DoorBlock implements RenderLayerProvider, BlockModelProvider, BlockTagProvider, ItemTagProvider {
     protected BaseDoorBlock(Block source, BlockSetType type) {
@@ -54,7 +52,6 @@ public abstract class BaseDoorBlock extends DoorBlock implements RenderLayerProv
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void provideBlockModels(Object modelGenerator) {
     WoverBlockModelGenerators generator = (WoverBlockModelGenerators) modelGenerator;
         generator.vanillaGenerator.createDoor(this);

@@ -27,8 +27,6 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import java.util.Map;
 import java.util.Optional;
 import org.jetbrains.annotations.Nullable;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public abstract class BaseFenceBlock extends FenceBlock implements RuntimeBlockModelProvider, BlockModelProvider, BlockTagProvider, ItemTagProvider, DropSelfLootProvider<BaseFenceBlock> {
     private final Block parent;
@@ -95,7 +93,6 @@ public abstract class BaseFenceBlock extends FenceBlock implements RuntimeBlockM
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void provideBlockModels(Object modelGenerator) {
         try {
             modelGenerator

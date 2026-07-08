@@ -4,15 +4,12 @@ import org.betterx.bclib.BCLib;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 
 import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 public interface RuntimeBlockModelProvider extends ItemModelProvider {
-    @OnlyIn(Dist.CLIENT)
     default @Nullable Object getBlockModel(Identifier resourceLocation, BlockState blockState) {
         try {
             Class<?> patternsHelper = Class.forName("org.betterx.bclib.client.models.PatternsHelper");
@@ -45,7 +42,6 @@ public interface RuntimeBlockModelProvider extends ItemModelProvider {
         );
     }
 
-    @OnlyIn(Dist.CLIENT)
     @SuppressWarnings("rawtypes")
     default Object getModelVariant(
             Identifier stateId,
@@ -64,7 +60,6 @@ public interface RuntimeBlockModelProvider extends ItemModelProvider {
         }
     }
 
-    @OnlyIn(Dist.CLIENT)
     @SuppressWarnings({"rawtypes", "unchecked"})
     default void registerBlockModel(
             Identifier stateId,

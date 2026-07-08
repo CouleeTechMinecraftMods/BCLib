@@ -32,8 +32,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public abstract class BasePlantBlock extends BaseBlockNotFull implements RenderLayerProvider, BonemealableBlock, BlockLootProvider, BlockModelProvider {
     private static final VoxelShape SHAPE = box(4, 0, 4, 12, 14, 12);
@@ -106,7 +104,6 @@ public abstract class BasePlantBlock extends BaseBlockNotFull implements RenderL
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void provideBlockModels(Object modelGenerator) {
     WoverBlockModelGenerators generator = (WoverBlockModelGenerators) modelGenerator;
         Identifier modelLocation = ModelTemplates.CROSS.create(

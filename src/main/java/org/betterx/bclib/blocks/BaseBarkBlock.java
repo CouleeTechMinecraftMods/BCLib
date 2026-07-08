@@ -15,8 +15,6 @@ import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 
 public abstract class BaseBarkBlock extends BaseRotatedPillarBlock {
@@ -25,7 +23,6 @@ public abstract class BaseBarkBlock extends BaseRotatedPillarBlock {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void provideBlockModels(Object modelGenerator) {
     WoverBlockModelGenerators generator = (WoverBlockModelGenerators) modelGenerator;
         var res = TextureMapping.getBlockTexture(this).sprite();

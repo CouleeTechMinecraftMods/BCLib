@@ -10,7 +10,6 @@
     "ClientHooksMixin",
     "ClientLevelMixin",
     "ClientPacketListenerMixin",
-    "ClientRecipeBookMixin",
     "RenderSystemMixin",
     "ModelManagerMixin",
     "boat.AbstractBoatRendererMixin",

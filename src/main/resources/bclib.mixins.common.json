@@ -37,8 +37,6 @@
     "shears.MatchToolMixin",
     "shears.MushroomCowMixin",
     "shears.PumpkinBlockMixin",
-    "shears.SheepMixin",
-    "shears.SnowGolemMixin",
     "shears.TripWireBlockMixin",
     "signs.BlockEntityTypeMixin"
   ],

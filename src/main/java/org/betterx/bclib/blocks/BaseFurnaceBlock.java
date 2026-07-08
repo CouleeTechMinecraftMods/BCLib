@@ -40,8 +40,6 @@ import com.google.common.collect.Lists;
 
 import java.util.List;
 import org.jetbrains.annotations.Nullable;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public abstract class BaseFurnaceBlock extends FurnaceBlock implements RenderLayerProvider, BlockModelProvider {
     public BaseFurnaceBlock(Block source) {
@@ -67,7 +65,6 @@ public abstract class BaseFurnaceBlock extends FurnaceBlock implements RenderLay
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void provideBlockModels(Object modelGenerator) {
         WoverBlockModelGenerators generator = (WoverBlockModelGenerators) modelGenerator;
         TextureMapping mapping = new TextureMapping()
