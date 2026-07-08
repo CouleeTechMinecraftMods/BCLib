@@ -15,6 +15,7 @@ import org.betterx.wover.tag.api.event.context.TagBootstrapContext;
 import com.mojang.math.Quadrant;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
@@ -113,7 +114,7 @@ public abstract class BaseFenceBlock extends FenceBlock implements RuntimeBlockM
 
     @Override
     public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-        context.add(this, ItemTags.FENCES);
+        context.add(this, BlockItemTags.FENCES.item());
     }
 
     public static class Wood extends BaseFenceBlock implements BehaviourWood {
@@ -128,7 +129,7 @@ public abstract class BaseFenceBlock extends FenceBlock implements RuntimeBlockM
 
         @Override
         public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-            context.add(this, ItemTags.FENCES, ItemTags.WOODEN_FENCES);
+            context.add(this, BlockItemTags.FENCES.item(), ItemTags.WOODEN_FENCES);
         }
     }
 

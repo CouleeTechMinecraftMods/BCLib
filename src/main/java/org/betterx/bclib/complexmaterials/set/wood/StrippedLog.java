@@ -12,6 +12,7 @@ import org.betterx.wover.recipe.api.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
@@ -38,7 +39,7 @@ public class StrippedLog extends SimpleMaterialSlot<WoodenComplexMaterial> {
             entry
                     .setBlockTags(
                             BlockTags.LOGS,
-                            BlockTags.LOGS_THAT_BURN,
+                            BlockItemTags.LOGS_THAT_BURN.block(),
                             parentMaterial.getBlockTag(WoodenComplexMaterial.TAG_LOGS)
                     )
                     .setItemTags(

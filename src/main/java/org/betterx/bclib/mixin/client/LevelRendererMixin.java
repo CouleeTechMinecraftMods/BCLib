@@ -17,31 +17,17 @@ import org.jetbrains.annotations.Nullable;
 
 @Mixin(value = LevelRenderer.class)
 public abstract class LevelRendererMixin implements LevelRendererAccess {
-    @Final
-    @Shadow
-    private Minecraft minecraft;
     @Shadow
     @Final
     private RenderBuffers renderBuffers;
 
+    @Nullable
     public Particle bcl_addParticle(
             ParticleOptions particleOptions,
             double x, double y, double z,
             double vx, double vy, double vz
     ) {
-        return this.addParticleInternal(particleOptions, false, x, y, z, vx, vy, vz);
+        //addParticleInternal was removed in 26.2; particle spawning now goes through the ParticleEngine
+        return Minecraft.getInstance().particleEngine.createParticle(particleOptions, x, y, z, vx, vy, vz);
     }
-
-    @Shadow
-    @Nullable
-    protected abstract Particle addParticleInternal(
-            ParticleOptions particleOptions,
-            boolean bl,
-            double d,
-            double e,
-            double f,
-            double g,
-            double h,
-            double i
-    );
 }

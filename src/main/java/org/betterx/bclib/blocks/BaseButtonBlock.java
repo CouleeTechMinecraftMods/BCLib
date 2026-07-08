@@ -13,6 +13,7 @@ import org.betterx.wover.tag.api.event.context.ItemTagBootstrapContext;
 import org.betterx.wover.tag.api.event.context.TagBootstrapContext;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
@@ -55,7 +56,7 @@ public abstract class BaseButtonBlock extends ButtonBlock implements BlockModelP
 
     @Override
     public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-        context.add(this, ItemTags.BUTTONS);
+        context.add(this, BlockItemTags.BUTTONS.item());
     }
 
     public static class Metal extends BaseButtonBlock implements BehaviourMetal {
@@ -76,7 +77,7 @@ public abstract class BaseButtonBlock extends ButtonBlock implements BlockModelP
 
         @Override
         public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-            context.add(this, ItemTags.BUTTONS, ItemTags.STONE_BUTTONS);
+            context.add(this, BlockItemTags.BUTTONS.item(), BlockItemTags.STONE_BUTTONS.item());
         }
     }
 
@@ -93,7 +94,7 @@ public abstract class BaseButtonBlock extends ButtonBlock implements BlockModelP
 
         @Override
         public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-            context.add(this, ItemTags.BUTTONS, ItemTags.WOODEN_BUTTONS);
+            context.add(this, BlockItemTags.BUTTONS.item(), ItemTags.WOODEN_BUTTONS);
         }
     }
 

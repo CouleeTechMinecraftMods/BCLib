@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
@@ -56,7 +57,7 @@ public abstract class BaseTrapdoorBlock extends TrapDoorBlock implements RenderL
 
     @Override
     public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-        context.add(this, ItemTags.TRAPDOORS);
+        context.add(this, BlockItemTags.TRAPDOORS.item());
     }
 
     private Quadrant xRotationForState(boolean isTop, boolean isOpen, Direction dir) {
@@ -137,7 +138,7 @@ public abstract class BaseTrapdoorBlock extends TrapDoorBlock implements RenderL
 
         @Override
         public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-            context.add(this, ItemTags.TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
+            context.add(this, BlockItemTags.TRAPDOORS.item(), ItemTags.WOODEN_TRAPDOORS);
         }
     }
 

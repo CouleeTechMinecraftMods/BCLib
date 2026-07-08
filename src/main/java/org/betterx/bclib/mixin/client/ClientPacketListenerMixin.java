@@ -2,6 +2,8 @@ package org.betterx.bclib.mixin.client;
 
 import org.betterx.bclib.api.v2.dataexchange.DataExchangeAPI;
 
+import net.minecraft.network.protocol.game.ClientboundLoginPacket;
+
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ClientPacketListenerMixin {
     // Less brittle than the old telemetry invoke target and sufficient for the client enter handshake.
     @Inject(remap = false, method = "handleLogin", at = @At("TAIL"), require = 0)
-    public void bclib_onStart(CallbackInfo ci) {
+    public void bclib_onStart(ClientboundLoginPacket packet, CallbackInfo ci) {
         DataExchangeAPI.sendOnEnter();
     }
 }

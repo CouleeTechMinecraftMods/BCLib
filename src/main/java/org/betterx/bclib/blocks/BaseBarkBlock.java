@@ -11,6 +11,7 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
@@ -49,7 +50,7 @@ public abstract class BaseBarkBlock extends BaseRotatedPillarBlock {
         public void registerBlockTags(Identifier location, TagBootstrapContext<Block> context) {
             context.add(BlockTags.LOGS, this);
             if (flammable) {
-                context.add(BlockTags.LOGS_THAT_BURN, this);
+                context.add(BlockItemTags.LOGS_THAT_BURN.block(), this);
             }
         }
 

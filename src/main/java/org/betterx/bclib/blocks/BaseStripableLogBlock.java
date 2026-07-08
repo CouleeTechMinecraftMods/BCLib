@@ -8,6 +8,7 @@ import org.betterx.wover.tag.api.event.context.ItemTagBootstrapContext;
 import org.betterx.wover.tag.api.event.context.TagBootstrapContext;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
@@ -45,7 +46,7 @@ public abstract class BaseStripableLogBlock extends BaseRotatedPillarBlock imple
         public void registerBlockTags(Identifier location, TagBootstrapContext<Block> context) {
             context.add(BlockTags.LOGS, this);
             if (flammable) {
-                context.add(BlockTags.LOGS_THAT_BURN, this);
+                context.add(BlockItemTags.LOGS_THAT_BURN.block(), this);
             }
         }
 

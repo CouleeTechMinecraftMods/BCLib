@@ -9,8 +9,7 @@ import net.minecraft.world.level.levelgen.SurfaceRules;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
-
-import java.util.function.Supplier;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(value = SurfaceRules.Context.class)
 public interface SurfaceRulesContextAccessor {
@@ -26,8 +25,11 @@ public interface SurfaceRulesContextAccessor {
     @Accessor(value = "surfaceDepth")
     int getSurfaceDepth();
 
-    @Accessor(value = "biome")
-    Supplier<Holder<Biome>> getBiome();
+    //In 26.2 the "biome" field is a lazily computed Holder<Biome> instead of a Supplier;
+    //Context#getBiome() performs the lazy lookup, so invoke it to keep the old on-demand behavior.
+    //remap = false: NeoForge runs with mojang mappings, and getBiome is new in 26.2
+    @Invoker(value = "getBiome", remap = false)
+    Holder<Biome> callGetBiome();
 
     @Accessor(value = "chunk")
     ChunkAccess getChunk();

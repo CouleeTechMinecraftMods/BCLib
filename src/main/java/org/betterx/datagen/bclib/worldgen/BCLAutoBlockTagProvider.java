@@ -14,6 +14,7 @@ import org.betterx.wover.tag.api.predefined.MineableTags;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 
@@ -86,7 +87,7 @@ public class BCLAutoBlockTagProvider extends WoverTagProvider.ForBlocks implemen
         }
 
         if (block instanceof BehaviourSaplingLike) {
-            context.add(block, CommonBlockTags.SAPLINGS, BlockTags.SAPLINGS);
+            context.add(block, CommonBlockTags.SAPLINGS, BlockItemTags.SAPLINGS.block());
         }
 
         if (block instanceof BehaviourClimable c) {

@@ -14,6 +14,7 @@ import org.betterx.wover.tag.api.event.context.ItemTagBootstrapContext;
 import org.betterx.wover.tag.api.event.context.TagBootstrapContext;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
@@ -66,7 +67,7 @@ public abstract class BaseDoorBlock extends DoorBlock implements RenderLayerProv
 
     @Override
     public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-        context.add(this, ItemTags.DOORS);
+        context.add(this, BlockItemTags.DOORS.item());
     }
 
     //    @Override
@@ -202,7 +203,7 @@ public abstract class BaseDoorBlock extends DoorBlock implements RenderLayerProv
 
         @Override
         public void registerItemTags(Identifier location, ItemTagBootstrapContext context) {
-            context.add(this, ItemTags.DOORS, ItemTags.WOODEN_DOORS);
+            context.add(this, BlockItemTags.DOORS.item(), ItemTags.WOODEN_DOORS);
         }
     }
 
